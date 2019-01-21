@@ -48,7 +48,7 @@ API를 제공한다.
 비동기식 데이터 전송은 특정 시점에서의 데이터는 손실 없이 완벽하게 복구할 수 있다는 장점이 있지만, 장애 복구 상황에서 
 모든 데이터를 완벽하게 복구하지 못한다는 단점이 있다.
 
-![비동기](https://media.oss.navercorp.com/user/12809/files/48a89622-1d99-11e9-9182-add3a123282a)
+![비동기 ](https://user-images.githubusercontent.com/18690002/51464509-1b86ac00-1da9-11e9-9698-a148d2cf5cf8.PNG)
 
 **a-2. 클라우드 스토리지 데이터의 성격**
 
@@ -56,13 +56,13 @@ API를 제공한다.
 
 ### b. Plan  
   
-![plan](https://media.oss.navercorp.com/user/12809/files/3b3c2998-1da0-11e9-8fa5-114de4a98c8b)  
+![logic plan](https://user-images.githubusercontent.com/18690002/51464515-1f1a3300-1da9-11e9-9ad5-30c67664c733.PNG) 
 
 Master 서버에 request가 들어가면 서버 로직에 따라 처리후 스토리지(MySQL) 에 저장하게 된다.  
 스토리지에 commit하기 전, 해당 request log에 대한 고유 번호(UUID 등)를 생성하여, 로그 서버에 로그를 sync하게 전송한다.  
 로그 서버에서는 전송받은 로그를 데이터베이스에 저장한다.  
   
-![MasterServer 검증](https://media.oss.navercorp.com/user/12809/files/6db364fc-1da2-11e9-8753-e7c2d1ae9df6)
+![Master 검증](https://user-images.githubusercontent.com/18690002/51464533-293c3180-1da9-11e9-9ed0-699f8345bfa5.PNG)
 
 Master server에서는 5초당 1회 DB 검증작업을 실시한다.
 검증작업을 통과할 경우, 해당 UUID 부분 까지의 Log 서버 내 모든 데이터베이스를 지운다. 또한, slave 서버로의 replication을 
@@ -74,7 +74,7 @@ Master server에서는 5초당 1회 DB 검증작업을 실시한다.
 > 아직 큰 틀만 짜 놓았을 뿐, 구체적인 검증로직, 복구 로직에 대해서는 생각해 보지 못했습니다.  
 
 
-![Master Disabled](https://media.oss.navercorp.com/user/12809/files/2023325c-1da3-11e9-8768-91acdf255df9)
+![master disabled](https://user-images.githubusercontent.com/18690002/51464538-2d684f00-1da9-11e9-926d-b714c11c94a7.PNG)
 
 
 Master Server에 재해 발생 시, Log 서버 내 로그 데이터로 slave 서버 데이터베이스를 업데이트 후 slave 서버를 가동한다.
